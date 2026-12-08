@@ -127,12 +127,17 @@ body.hide #top{transform:translateY(-100%);opacity:0}body.hide #bot{transform:tr
 #back .ic{width:15px;height:15px}
 #back[hidden]{display:none}
 body.hide #back{opacity:0;pointer-events:none}
+/* touch screens only: a small menu button that brings the bars back; hidden while they show */
+#mBtn{display:none;position:absolute;right:calc(8px + var(--sar));top:calc(8px + var(--sat));z-index:16;width:34px;height:34px;border-radius:50%;place-items:center;color:#fff;background:rgba(20,21,24,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .35s}
+#mBtn .ic{width:17px;height:17px}
+@media (pointer:coarse){#mBtn{display:grid}body.hide #mBtn{opacity:.65;pointer-events:auto}}
 </style>
 <main id="stage" aria-label="Portfolio">
   <div id="zoom"><div id="shift"><div id="under"></div><div id="flip"></div><div id="spine"></div></div></div>
   <button class="arw" id="aL" aria-label="Previous page"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
   <button class="arw" id="aR" aria-label="Next page"><svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
   <div id="hint"></div>
+  <button id="mBtn" aria-label="Show menu"><svg class="ic" viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button>
   <button id="back" title="Back (Backspace)" aria-label="Back" hidden><svg class="ic" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Back</span></button>
 </main>
 
@@ -436,9 +441,32 @@ addEventListener('keydown',e=>{
 
 /* bars float over the book and tuck away when idle */
 let idleT,overBar=false;
-function wake(){document.body.classList.remove('hide');clearTimeout(idleT);idleT=setTimeout(()=>{if(!overBar&&!$('#ix').classList.contains('on')&&document.activeElement!==rng)document.body.classList.add('hide')},2800)}
-addEventListener('pointermove',wake,{passive:true});addEventListener('pointerdown',wake,{passive:true});addEventListener('keydown',wake);
-['#top','#bot'].forEach(s=>{$(s).addEventListener('pointerenter',()=>{overBar=true;wake()});$(s).addEventListener('pointerleave',()=>{overBar=false;wake()})});
+const keepBars=()=>overBar||$('#ix').classList.contains('on')||document.activeElement===rng;
+function hideBars(){clearTimeout(idleT);if(!keepBars())document.body.classList.add('hide')}
+function wake(){document.body.classList.remove('hide');clearTimeout(idleT);idleT=setTimeout(hideBars,2800)}
+/* mouse: any movement shows the bars. Touch: tapping a page only turns it (and tucks the bars away);
+   the bars come back from the small menu button or a tap on the dark area beside the book. */
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse')wake()},{passive:true});
+addEventListener('keydown',wake);
+stage.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='mouse'){wake();return}
+  if(e.target.closest('button,a,input'))return;
+  if(e.target.closest('.stf__item'))hideBars();
+  else document.body.classList.contains('hide')?wake():hideBars();
+},{passive:true,capture:true});
+/* touch: a quick tap on a page turns it (the flip engine itself only reacts to swipes and slow presses) */
+let tap0=null;
+stage.addEventListener('pointerdown',e=>{tap0=(e.pointerType!=='mouse'&&e.isPrimary)?{x:e.clientX,y:e.clientY,t:performance.now(),el:e.target.closest('.stf__item')}:null},{passive:true});
+stage.addEventListener('pointerup',e=>{const t=tap0;tap0=null;
+  if(!t||!t.el||e.pointerType==='mouse'||z.s>1.001||pts.size>0)return;
+  if(performance.now()-t.t>230||Math.hypot(e.clientX-t.x,e.clientY-t.y)>10)return;
+  if(e.target.closest('button,a,input'))return;
+  const i=pages.indexOf(t.el);if(i<0||state!=='read')return;
+  let back;if(landscape())back=i===NP-1||i%2===1;else{const r=t.el.getBoundingClientRect();back=t.x<r.left+r.width/2}
+  back?prev():next();
+},{passive:true});
+$('#mBtn').addEventListener('click',()=>document.body.classList.contains('hide')?wake():hideBars());
+['#top','#bot'].forEach(s=>{$(s).addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){overBar=true;wake()}});$(s).addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){overBar=false;wake()}});$(s).addEventListener('pointerdown',wake)});
 
 /* full screen (+ landscape lock where the browser allows it) */
 const fsOK=!!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
@@ -482,7 +510,7 @@ function hint(t){const h=$('#hint');h.textContent=t;h.classList.add('on');setTim
 geom();place(spreadOf(hashStart),false);around(hashStart);ui();wake();
 addEventListener('hashchange',()=>{const h=decodeURIComponent(location.hash.slice(1));const m=h.match(/^page-(\d+)$/);const p=P.find(p=>p.slug===h);
   const k=m?Math.floor(Math.max(1,Math.min(PAGES,+m[1]))/2):p?p.a:null;if(k!=null&&k!==spreadOf(pf.getCurrentPageIndex()))jump(k)});
-setTimeout(()=>hint(matchMedia('(pointer:coarse)').matches?'Tap or swipe a page to turn it · pinch to zoom':'Click a page or drag its corner to turn · ← → keys · scroll to zoom'),900);
+setTimeout(()=>hint(matchMedia('(pointer:coarse)').matches?'Tap or swipe a page to turn it · pinch to zoom · ☰ top right for the menu':'Click a page or drag its corner to turn · ← → keys · scroll to zoom'),900);
 }
 </script>
 </body>
