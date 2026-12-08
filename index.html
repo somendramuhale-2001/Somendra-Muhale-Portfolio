@@ -246,8 +246,10 @@ const spreadOf=i=>Math.ceil(i/2);
 const pageOf=k=>k<=0?0:k>=LAST?NP-1:2*k-1;
 const projOf=k=>P.findIndex(p=>k>=p.a&&k<=p.b);
 const idOf=i=>i===0?'c01':i===NP-1?'c85':`s${two(spreadOf(i)+1)}${i%2?'L':'R'}`;
-const src=(i,t)=>`${IMG}p/${idOf(i)}-${t}.webp`;
-const thumb=k=>{const c=k%10,r=(k/10)|0;return `background-image:url(${IMG}p/thumbs.webp);background-size:1000% 900%;background-position:${c/9*100}% ${r/8*100}%`};
+/* bump a page's number here when its image is replaced, so phones that saw the old one load the new one */
+const REV={s72L:2,s72R:2},THUMBS_REV=2;
+const src=(i,t)=>{const id=idOf(i);return `${IMG}p/${id}-${t}.webp`+(REV[id]?`?v=${REV[id]}`:'')};
+const thumb=k=>{const c=k%10,r=(k/10)|0;return `background-image:url(${IMG}p/thumbs.webp?v=${THUMBS_REV});background-size:1000% 900%;background-position:${c/9*100}% ${r/8*100}%`};
 const f2url=pi=>{const u=window.FOLIO2_URL||'';return pi>=0?u+'#'+P[pi].f2:u};
 const stage=$('#stage'),zoomEl=$('#zoom'),shiftEl=$('#shift'),flipEl=$('#flip');
 shiftEl.style.setProperty('--dur',DUR+'ms');
