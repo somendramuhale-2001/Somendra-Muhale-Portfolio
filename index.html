@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Soumendra Muhale — Interior Design Portfolio</title>
+<link rel="artifact-thumbnail" href="thumb.png">
+<meta name="description" content="Soumendra Muhale, Interior Designer — Portfolio 2024–2026: selected works across six projects.">
+<meta name="theme-color" content="#121315">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Inter:wght@400;500;600&family=Questrial&display=swap" rel="stylesheet">
+<script>
+/* ---- settings for hosting ----
+   FOLIO2_URL : address of Folio II (the detailed drawing folio). A project's drawings open with #<slug> added.
+   FOLIO_IMG  : leave '' to load the page images from ./p/ next to this file, or set a full address ending in /
+                (for example a GitHub Pages copy) when the images are hosted elsewhere. */
+window.FOLIO2_URL = window.FOLIO2_URL || 'https://soumendra-working-folio.vercel.app/';
+window.FOLIO_IMG = window.FOLIO_IMG || '';
+</script>
+<style>
+/* Folio I — the portfolio as a real book: closed cover, open two-page spreads, soft paper page turns (StPageFlip).
+   The book fills the screen edge to edge; the bars float over it and tuck away when idle.
+   Chrome matches Folio II (charcoal stage, drafting red); the pages are Soumendra's Canva layout, untouched. */
+:root{--stage:#121315;--bar:#18191c;--line:#2b2d31;--ink:#16171a;--paper:#e9e6e2;--muted:#8b8f96;--red:#d2402e;
+  --sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--stage);color:#e9eaec;font:14px/1.45 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden;overscroll-behavior:none}
+button,a.tb{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;text-decoration:none}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* floating bars */
+.bar{position:fixed;left:0;right:0;display:flex;align-items:center;gap:8px;background:rgba(20,21,24,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:20;transition:transform .35s ease,opacity .35s ease}
+#top{top:0;height:calc(50px + var(--sat));padding:var(--sat) calc(14px + var(--sar)) 0 calc(16px + var(--sal));border-bottom:1px solid var(--line)}
+#bot{bottom:0;height:calc(56px + var(--sab));padding:0 calc(12px + var(--sar)) var(--sab) calc(12px + var(--sal));border-top:1px solid var(--line)}
+body.hide #top{transform:translateY(-100%);opacity:0}body.hide #bot{transform:translateY(100%);opacity:0}
+.brand{display:flex;align-items:baseline;gap:10px;white-space:nowrap;flex:none}
+.brand b{font:600 15px/1 Archivo,sans-serif;font-stretch:112%;letter-spacing:.01em;color:#fff}
+.brand span{color:var(--muted);font-size:12.5px}
+.crumb{flex:1;display:flex;justify-content:center;gap:8px;color:#c9ccd1;font-size:13px;white-space:nowrap;overflow:hidden}
+.crumb i{font-style:normal;color:var(--muted)}
+.crumb em{font-style:normal;overflow:hidden;text-overflow:ellipsis}
+.tb{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:36px;min-width:36px;padding:0 9px;border-radius:8px;color:#d7d9dd;white-space:nowrap}
+.tb:hover{background:#25272b;color:#fff}
+.tb:disabled{opacity:.3;cursor:default;background:none}
+.tb .lbl{font-size:13px}
+#bF2{border:1px solid #3a3d42;margin-right:4px}
+#bF2:hover{border-color:var(--red);background:var(--red)}
+.grp{display:flex;align-items:center;gap:2px}
+#pgbtn{font-variant-numeric:tabular-nums;font-size:13px;min-width:112px}
+#pgbtn b{color:#fff;font-weight:600}
+.scrub{flex:1;position:relative;display:flex;align-items:center;height:36px;margin:0 10px}
+#rng{width:100%;-webkit-appearance:none;appearance:none;height:28px;background:transparent;cursor:pointer;margin:0}
+#rng::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(90deg,#e9eaec var(--pc,0%),#3a3d42 var(--pc,0%))}
+#rng::-moz-range-track{height:3px;border-radius:2px;background:#3a3d42}
+#rng::-moz-range-progress{height:3px;background:#e9eaec}
+#rng::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#fff;margin-top:-5.5px;box-shadow:0 0 0 4px rgba(255,255,255,.12)}
+#rng::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:#fff}
+.ticks{position:absolute;left:7px;right:7px;top:50%;height:9px;transform:translateY(-50%);pointer-events:none}
+.ticks span{position:absolute;top:0;width:1px;height:9px;background:#5a5e65}
+#tip{position:absolute;bottom:40px;transform:translateX(-50%);background:#0b0c0d;border:1px solid var(--line);border-radius:8px;padding:6px 8px;display:none;white-space:nowrap;font-size:12px;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+#tip .ti{width:200px;height:97px;border-radius:3px;margin-bottom:5px}
+#tip small{color:var(--muted)}
+#zl{font-variant-numeric:tabular-nums;font-size:12.5px;min-width:52px}
+.ti{background-color:#1b1c1f;background-repeat:no-repeat}
+@media (max-width:760px),(max-height:560px){
+  #top{height:calc(44px + var(--sat))}#bot{height:calc(50px + var(--sab))}
+  .brand span,.tb .lbl{display:none}.crumb{justify-content:flex-start}#pgbtn{min-width:86px}}
+@media (max-width:520px){.brand{display:none}#zl{display:none}}
+</style>
+</head>
+<body>
+
+<style>
+#stage{position:fixed;inset:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;background:radial-gradient(120% 90% at 50% 45%,#1d1f22 0%,var(--stage) 70%)}
+#stage.zoomed{cursor:grab}#stage.dragging{cursor:grabbing}
+#zoom{position:absolute;inset:0;transform-origin:0 0}
+#zoom.zt{transition:transform .28s cubic-bezier(.2,.7,.2,1)}
+#shift{position:absolute;inset:0;transition:transform var(--dur,900ms) cubic-bezier(.45,.05,.3,1)}
+#shift.still{transition:none}
+#flip{position:absolute!important;inset:0;min-width:0!important;min-height:0!important}
+#flip .stf__wrapper{position:relative;width:100%;height:100%}
+#flip .stf__block{position:absolute;width:100%;height:100%;box-sizing:border-box;perspective:2000px}
+#flip .stf__item{display:none;position:absolute;transform-style:preserve-3d}
+#flip .stf__outerShadow,#flip .stf__innerShadow,#flip .stf__hardShadow,#flip .stf__hardInnerShadow{position:absolute;left:0;top:0}
+.page{background:var(--paper);overflow:hidden}
+.page img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;user-select:none;pointer-events:none;opacity:0;transition:opacity .2s ease}
+.page img.on{opacity:1}
+.spin{position:absolute;right:12px;bottom:12px;width:18px;height:18px;border:2px solid rgba(0,0,0,.12);border-top-color:rgba(0,0,0,.5);border-radius:50%;animation:sp .8s linear infinite;z-index:4}
+@keyframes sp{to{transform:rotate(360deg)}}
+/* soft fold at the spine of an open spread; fades out while a page turns */
+#spine{position:absolute;pointer-events:none;z-index:9;opacity:0;transition:opacity .25s ease;
+  background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.05) 38%,rgba(0,0,0,.17) 49.6%,rgba(0,0,0,.17) 50.4%,rgba(0,0,0,.05) 62%,rgba(0,0,0,0))}
+#stage.reading.open #spine{opacity:1}
+/* book edge shadow under the open book */
+#under{position:absolute;pointer-events:none;box-shadow:0 22px 60px rgba(0,0,0,.45),0 2px 8px rgba(0,0,0,.3);transition:left var(--dur,900ms) cubic-bezier(.45,.05,.3,1),width var(--dur,900ms) cubic-bezier(.45,.05,.3,1)}
+#shift.still #under{transition:none}
+/* clickable project tiles on the Contents spread */
+.hot{position:absolute;z-index:4;border-radius:2px;cursor:pointer;transition:box-shadow .2s,background .2s}
+.hot:hover,.hot:focus-visible{box-shadow:0 0 0 2px var(--red);background:rgba(210,64,46,.05)}
+.hot span{position:absolute;left:50%;bottom:-2.6%;transform:translate(-50%,100%);font:500 11px/1 Inter,sans-serif;color:#fff;background:var(--red);padding:5px 8px;border-radius:12px;white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}
+.hot:hover span,.hot:focus-visible span{opacity:1}
+/* back cover: link to the working drawing folio, set in the page's own quiet type, above "Thank you" */
+.page{container-type:size}
+.f2note{position:absolute;left:50%;bottom:33%;transform:translateX(-50%);width:80%;z-index:5;display:flex;flex-direction:column;align-items:center;text-align:center;gap:1.6cqh;color:#2b2a28;text-decoration:none;font-family:Questrial,'Century Gothic',Futura,sans-serif;cursor:pointer;border-radius:.6cqw;padding:2.2cqh 2cqw}
+.f2note *{pointer-events:none}
+.f2note .k{font-size:1.75cqw;letter-spacing:.18em;text-transform:uppercase;color:#77736d}
+.f2note .t{font-size:2.15cqw;line-height:1.5;color:#3a3936}
+.f2note .b{display:inline-flex;align-items:center;gap:.9cqw;margin-top:.6cqh;font-size:2.5cqw;color:#1e1d1b;border:1px solid #1e1d1b;border-radius:10cqw;padding:1.1cqh 2.6cqw;transition:background .25s,color .25s}
+.f2note .b svg{width:2.4cqw;height:2.4cqw;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.f2note .u{font-size:1.6cqw;color:#8a867f;letter-spacing:.02em}
+.f2note:hover .b,.f2note:focus-visible .b{background:#1e1d1b;color:var(--paper)}
+.f2note:hover .b svg{transform:translateX(.4cqw)}
+.f2note:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+#stage.zoomed .f2note{pointer-events:none}
+#stage.zoomed .hot{pointer-events:none}
+.arw{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:64px;display:grid;place-items:center;color:#e3e5e8;background:rgba(20,21,24,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:10px;z-index:15;transition:background .2s,opacity .35s}
+.arw:hover{background:rgba(20,21,24,.85);color:#fff}
+.arw .ic{width:26px;height:26px}
+#aL{left:calc(8px + var(--sal))}#aR{right:calc(8px + var(--sar))}
+.arw:disabled,body.hide .arw,#stage.zoomed .arw{opacity:0;pointer-events:none}
+#hint{position:absolute;left:50%;bottom:calc(70px + var(--sab));transform:translateX(-50%);background:rgba(10,11,12,.85);border:1px solid var(--line);color:#d9dbde;font-size:12.5px;padding:7px 12px;border-radius:20px;white-space:nowrap;z-index:16;pointer-events:none;opacity:0;transition:opacity .4s}
+#hint.on{opacity:1}
+#back{position:absolute;left:calc(12px + var(--sal));top:calc(62px + var(--sat));z-index:16;display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px 0 9px;border-radius:16px;background:rgba(20,21,24,.75);color:#fff;font-size:12.5px;line-height:1;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:opacity .35s,background .2s}
+#back:hover{background:rgba(40,42,46,.9)}
+#back .ic{width:15px;height:15px}
+#back[hidden]{display:none}
+body.hide #back{opacity:0;pointer-events:none}
+</style>
+<main id="stage" aria-label="Portfolio">
+  <div id="zoom"><div id="shift"><div id="under"></div><div id="flip"></div><div id="spine"></div></div></div>
+  <button class="arw" id="aL" aria-label="Previous page"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="arw" id="aR" aria-label="Next page"><svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div id="hint"></div>
+  <button id="back" title="Back (Backspace)" aria-label="Back" hidden><svg class="ic" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Back</span></button>
+</main>
+
+<header class="bar" id="top">
+  <div class="brand"><b>Soumendra Muhale</b><span>Folio I · Portfolio 2024–2026</span></div>
+  <div class="crumb" id="crumb"></div>
+  <div class="grp">
+    <a class="tb" id="bF2" target="_blank" rel="noopener" title="Open Folio II — the detailed working drawings"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20h16M6 16l10-10M9 6h7v7"/></svg><span class="lbl" id="f2l">Drawing folio</span></a>
+    <button class="tb" id="bIdx" title="Contents and all spreads (C)"><svg class="ic" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/></svg><span class="lbl">Contents</span></button>
+    <button class="tb" id="bFs" title="Full screen (F)"><svg class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </div>
+</header>
+<footer class="bar" id="bot">
+  <div class="grp">
+    <button class="tb" id="bPrev" title="Previous (←)"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="tb" id="pgbtn" title="Go to page"><span id="pgt"></span></button>
+    <button class="tb" id="bNext" title="Next (→)"><svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <div class="scrub"><div class="ticks" id="ticks"></div><input type="range" id="rng" min="1" value="1" aria-label="Spread"><div id="tip"></div></div>
+  <div class="grp">
+    <button class="tb" id="bZo" title="Zoom out (−)"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M8 11h6M16 16l4.5 4.5"/></svg></button>
+    <button class="tb" id="zl" title="Fit (0)">Fit</button>
+    <button class="tb" id="bZi" title="Zoom in (+)"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M8 11h6M11 8v6M16 16l4.5 4.5"/></svg></button>
+  </div>
+</footer>
+
+<style>
+#ix{position:fixed;inset:0;z-index:40;background:rgba(10,11,12,.6);display:none}
+#ix.on{display:block}
+#ixp{position:absolute;inset:0 0 0 auto;width:min(1040px,100%);background:#141517;border-left:1px solid var(--line);display:flex;flex-direction:column;animation:slide .28s cubic-bezier(.2,.7,.2,1)}
+@keyframes slide{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+.ixh{flex:none;display:flex;align-items:center;gap:12px;padding:calc(12px + var(--sat)) calc(16px + var(--sar)) 12px 22px;border-bottom:1px solid var(--line)}
+.ixh h3{margin:0;font:650 19px/1.1 Archivo,sans-serif;font-stretch:110%;flex:1}
+.ixnav{flex:none;display:flex;gap:6px;overflow-x:auto;padding:10px 22px;border-bottom:1px solid var(--line);scrollbar-width:none}
+.ixnav button{flex:none;font-size:13px;padding:7px 12px;border-radius:18px;border:1px solid var(--line);color:#cdd0d4}
+.ixnav button:hover{background:#fff;color:var(--ink);border-color:#fff}
+#ixb{flex:1;overflow-y:auto;padding:6px 22px calc(40px + var(--sab));overscroll-behavior:contain}
+.ixproj{padding-top:22px}
+.ixproj h4{display:flex;align-items:baseline;gap:12px;margin:0 0 12px;font:650 22px/1.15 Archivo,sans-serif;font-stretch:110%}
+.ixproj h4 em{font-style:normal;font-weight:300;color:var(--red);font-stretch:90%}
+.ixproj h4 small{font:400 13px Inter,sans-serif;color:var(--muted);margin-left:auto;white-space:nowrap}
+.ixproj h4 a{font:500 12.5px Inter,sans-serif;color:#d7d9dd;border:1px solid #3a3d42;border-radius:14px;padding:4px 10px;text-decoration:none;white-space:nowrap}
+.ixproj h4 a:hover{background:var(--red);border-color:var(--red);color:#fff}
+.ixg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.th{display:block;text-align:left;border-radius:6px;padding:6px;background:#1c1d20;border:1px solid transparent;transition:border-color .2s,background .2s}
+.th:hover{border-color:#5b5f66;background:#222428}
+.th.cur{border-color:var(--red)}
+.th .ti{width:100%;aspect-ratio:300/146;border-radius:3px}
+.th span{display:block;font-size:12px;line-height:1.3;color:#c9ccd1;margin-top:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.th small{color:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}
+@media (max-width:600px){.ixg{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+</style>
+<div id="ix" aria-hidden="true">
+  <section id="ixp" role="dialog" aria-label="Contents">
+    <div class="ixh"><h3>Contents</h3><button class="tb" id="ixX" aria-label="Close (Esc)"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="ixnav" id="ixnav"></div>
+    <div id="ixb"></div>
+  </section>
+</div>
+
+<style>
+#rot{position:fixed;inset:0;z-index:60;background:#121315;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px;gap:14px}
+@media (orientation:portrait) and (pointer:coarse) and (max-width:820px){#rot{display:flex}}
+body.portrait-ok #rot{display:none}
+#rot svg{width:96px;height:96px;margin-bottom:8px}
+#rot .ph{transform-origin:48px 48px;animation:rot 2.6s ease-in-out infinite}
+@keyframes rot{0%,20%{transform:rotate(0)}45%,75%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+#rot h2{margin:0;font:700 26px/1.1 Archivo,sans-serif;font-stretch:112%;color:#fff}
+#rot p{margin:0;max-width:300px;color:#b9bcc2;font-size:15px;line-height:1.5}
+#rot .name{font:600 13px Archivo,sans-serif;font-stretch:112%;color:var(--muted);position:absolute;top:calc(24px + var(--sat))}
+#rot .rb{margin-top:10px;font-size:14px;padding:12px 18px;border-radius:24px;border:1px solid #3a3d42;color:#d7d9dd;min-height:44px}
+#rot .rb.pri{background:#fff;color:var(--ink);border-color:#fff;font-weight:600}
+</style>
+<div id="rot" role="dialog" aria-label="Rotate your phone">
+  <div class="name">Soumendra Muhale · Folio I</div>
+  <svg viewBox="0 0 96 96" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><g class="ph"><rect x="30" y="12" width="36" height="72" rx="6"/><path d="M44 76h8"/></g><path d="M78 30a30 30 0 0 0-14-16" stroke="#d2402e"/><path d="M63 9l1 6-6 1" stroke="#d2402e"/></svg>
+  <h2>Turn your phone sideways</h2>
+  <p>This portfolio opens like a book, two pages side by side. Rotate your phone for a larger, sharper view.</p>
+  <button class="rb pri" id="rotFs" hidden>Open full screen in landscape</button>
+  <button class="rb" id="rotOk">Continue in portrait</button>
+</div>
+
+<script src="js/page-flip.browser.js"></script>
+<script>
+{
+/* ---------- the book ----------
+   168 pages, index 0..167: 0 = front cover, 1..166 = printed pages 02..167, 167 = back cover.
+   Spread k (0..84): 0 = cover, 1..83 = pages 2k-1 and 2k, 84 = back cover. */
+const NP=168,LAST=84,PAGES=168,DUR=900;
+const P=[
+ {n:'01',name:'Modi Villa',type:'Residential',slug:'modi-villa',f2:'modi-villa',a:3,b:22},
+ {n:'02',name:'Gandhi Residence',type:'Residential',slug:'gandhi-residence',f2:'milesh-residence',a:23,b:28},
+ {n:'03',name:'902 Eco Center Office',type:'Commercial',slug:'902-eco-center-office',f2:'902-eco-center',a:29,b:36},
+ {n:'04',name:'Jupiter Wagons',type:'Commercial',slug:'jupiter-wagons',f2:'jupiter-wagon',a:37,b:47},
+ {n:'05',name:'Seleqtions, Digha',type:'Hospitality',slug:'seleqtions-digha',f2:'selection-digha',a:48,b:61},
+ {n:'06',name:'CTC The Sanctuary',type:'Public Housing',slug:'ctc-the-sanctuary',f2:'ctc-sanctuary',a:62,b:83}];
+const OPEN=[{k:0,t:'Cover'},{k:1,t:'About'},{k:2,t:'Contents'}];
+/* project tiles on the Contents spread (pages 04 and 05), as fractions of a page */
+const HOT={3:[[.076,0],[.3617,1],[.6473,2]],4:[[.0713,3],[.3571,4],[.6426,5]]};
+
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const two=i=>String(i).padStart(2,'0');
+const IMG=(()=>{const v=window.FOLIO_IMG||'';return(/github\.io$|^localhost$|^127\./.test(location.hostname))?'':v})();
+const spreadOf=i=>Math.ceil(i/2);
+const pageOf=k=>k<=0?0:k>=LAST?NP-1:2*k-1;
+const projOf=k=>P.findIndex(p=>k>=p.a&&k<=p.b);
+const idOf=i=>i===0?'c01':i===NP-1?'c85':`s${two(spreadOf(i)+1)}${i%2?'L':'R'}`;
+const src=(i,t)=>`${IMG}p/${idOf(i)}-${t}.webp`;
+const thumb=k=>{const c=k%10,r=(k/10)|0;return `background-image:url(${IMG}p/thumbs.webp);background-size:1000% 900%;background-position:${c/9*100}% ${r/8*100}%`};
+const f2url=pi=>{const u=window.FOLIO2_URL||'';return pi>=0?u+'#'+P[pi].f2:u};
+const stage=$('#stage'),zoomEl=$('#zoom'),shiftEl=$('#shift'),flipEl=$('#flip');
+shiftEl.style.setProperty('--dur',DUR+'ms');
+
+/* ---- page elements ---- */
+const pages=[];
+for(let i=0;i<NP;i++){
+  const el=document.createElement('div');el.className='page';
+  if(i===0||i===NP-1)el.dataset.density='hard';
+  el.innerHTML=`<img class="md" alt="" draggable="false"><div class="spin"></div>`;
+  if(i===NP-1){const a=document.createElement('a');a.className='f2note';a.id='f2note';a.target='_blank';a.rel='noopener';
+    a.innerHTML=`<span class="k">Working drawings</span><span class="t">Explore the detailed working drawings behind these projects:<br>plans, elevations, sections and joinery details.</span><span class="b">Open the drawing folio<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="u"></span>`;el.appendChild(a)}
+  (HOT[i]||[]).forEach(([x,pi])=>{const b=document.createElement('button');b.className='hot';b.dataset.go=P[pi].a;
+    b.setAttribute('aria-label','Go to '+P[pi].name);b.style.cssText=`left:${x*100}%;top:16.5%;width:27.5%;height:76.2%`;b.innerHTML=`<span>Open ${esc(P[pi].name)}</span>`;el.appendChild(b)});
+  pages.push(el);
+}
+/* load a page's image and decode it before it can be turned into view */
+const ready=new Map();
+function ensure(i){
+  if(i<0||i>=NP)return Promise.resolve();
+  if(ready.has(i))return ready.get(i);
+  const el=pages[i],im=el.querySelector('.md');im.alt=idOf(i);
+  const pr=new Promise(res=>{im.onload=()=>{(im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(()=>{im.classList.add('on');el.querySelector('.spin')?.remove();res()})};
+    im.onerror=()=>{el.querySelector('.spin')?.remove();res()};im.src=src(i,'m')});
+  ready.set(i,pr);return pr;
+}
+const around=(i,b=4,f=6)=>{for(let j=i-b;j<=i+f;j++)ensure(j)};
+
+/* ---- the flip book ---- */
+const hashStart=(()=>{const h=decodeURIComponent(location.hash.slice(1));const m=h.match(/^page-(\d+)$/);
+  if(m){const n=Math.max(1,Math.min(PAGES,+m[1]));return pageOf(n===PAGES?LAST:Math.floor(n/2))}
+  const p=P.find(p=>p.slug===h);return p?pageOf(p.a):0})();
+around(hashStart,2,3);
+const pf=new St.PageFlip(flipEl,{width:2401,height:2340,size:'stretch',minWidth:260,maxWidth:6000,minHeight:200,maxHeight:6000,
+  autoSize:false,showCover:true,usePortrait:true,flippingTime:DUR,maxShadowOpacity:.42,drawShadow:true,
+  showPageCorners:true,mobileScrollSupport:false,swipeDistance:24,startPage:hashStart,startZIndex:2});
+pf.loadFromHTML(pages);
+
+let cur=hashStart,state='read',bx=0,by=0,bw=0,bh=0,PW=0;
+const landscape=()=>pf.getOrientation()==='landscape';
+function geom(){const r=pf.getRender().getRect();bx=r.left;by=r.top;bw=r.width;bh=r.height;PW=r.pageWidth;
+  const sp=$('#spine');Object.assign(sp.style,{left:(bx+PW-PW*.09)+'px',top:by+'px',width:(PW*.18)+'px',height:bh+'px'})}
+/* a closed cover is centred on screen; the open book keeps its spine in the middle */
+function place(k,anim){
+  const L=landscape(),dx=!L?0:k===0?-PW/2:k===LAST?PW/2:0;
+  shiftEl.classList.toggle('still',!anim);shiftEl.style.transform=dx?`translateX(${dx}px)`:'';
+  const u=$('#under'),closed=L&&(k===0||k===LAST);
+  const ux=!L?bx+(bw-PW)/2:closed?(k===0?bx+PW:bx):bx,uw=!L||closed?PW:bw;
+  Object.assign(u.style,{left:ux+'px',top:by+'px',width:uw+'px',height:bh+'px'});
+  stage.classList.toggle('open',L&&!closed);
+  if(!anim){void shiftEl.offsetWidth;shiftEl.classList.remove('still')}
+}
+pf.on('changeState',e=>{state=e.data;stage.classList.toggle('reading',state==='read');
+  if(state==='flipping'){const c=pf.getFlipController().getCalculation();
+    if(c){const fwd=c.getDirection()===0,i=pf.getCurrentPageIndex();
+      if(landscape()){const tk=Math.max(0,Math.min(LAST,spreadOf(i)+(fwd?1:-1)));place(tk,true);around(pageOf(tk))}
+      else around(i+(fwd?1:-1))}}
+  if(state==='read')place(spreadOf(pf.getCurrentPageIndex()),true);
+  if(state==='user_fold'){const i=pf.getCurrentPageIndex();ensure(i-2);ensure(i-1);ensure(i+2);ensure(i+3)}
+});
+pf.on('flip',e=>{cur=e.data;around(cur);ui();try{history.replaceState(null,'','#page-'+(cur===0?1:cur+1))}catch(_){}});
+pf.on('changeOrientation',()=>{requestAnimationFrame(()=>{geom();place(spreadOf(cur),false);ui()})});
+stage.classList.add('reading');
+function relayout(){pf.update();geom();place(spreadOf(cur),false);clampZ();apply()}
+addEventListener('resize',()=>requestAnimationFrame(()=>{geom();place(spreadOf(cur),false);clampZ();apply();ticks()}));
+document.addEventListener('fullscreenchange',()=>setTimeout(relayout,80));
+
+/* ---- navigation ---- */
+const busy=()=>state==='flipping';
+function next(){if(z.s>1.001)resetZ(1);pf.flipNext('top')}
+function prev(){if(z.s>1.001)resetZ(1);pf.flipPrev('top')}
+const hist=[];
+async function jump(k){k=Math.max(0,Math.min(LAST,k|0));const i=pageOf(k);const ck=spreadOf(pf.getCurrentPageIndex());if(k===ck&&landscape())return;
+  if(z.s>1.001)resetZ(1);
+  hist.push(pf.getCurrentPageIndex());if(hist.length>50)hist.shift();
+  await Promise.race([Promise.all([ensure(i-1),ensure(i),ensure(i+1)]),new Promise(r=>setTimeout(r,900))]);
+  pf.flip(i,'top');ui()}
+function back(){if(!hist.length)return;const i=hist.pop();ensure(i);ensure(i+1);pf.flip(i,'top');ui()}
+
+/* ---- chrome ---- */
+const rng=$('#rng');rng.max=LAST+1;
+function labelFor(k){if(k===0)return 'Cover';if(k===LAST)return 'Back cover';if(k===1)return 'About';if(k===2)return 'Contents';const pi=projOf(k);return pi>=0?P[pi].name:''}
+function crumbFor(k){if(k===0)return '<em>Cover</em>';if(k===LAST)return '<em>Thank you</em>';if(k===1)return '<em>About</em>';if(k===2)return '<em>Contents</em>';
+  const p=P[projOf(k)];return `<i>${p.n}</i><em>${esc(p.name)}</em><i>·</i><em>${esc(p.type)}</em>`}
+const pagesOf=k=>k===0?'Cover':k===LAST?'Back cover':`${two(2*k)}–${two(2*k+1)}`;
+function ui(){
+  const i=pf.getCurrentPageIndex(),k=spreadOf(i);cur=i;
+  $('#crumb').innerHTML=crumbFor(k);
+  $('#pgt').innerHTML=k===0||k===LAST?`<b>${pagesOf(k)}</b>`:landscape()?`<b>${pagesOf(k)}</b> / ${PAGES}`:`<b>${two(i+1)}</b> / ${PAGES}`;
+  rng.value=k+1;rng.style.setProperty('--pc',(k/LAST*100)+'%');
+  $('#bPrev').disabled=$('#aL').disabled=i===0;$('#bNext').disabled=$('#aR').disabled=i>=NP-1||(landscape()&&k===LAST);
+  const pi=projOf(k),a=$('#bF2');a.href=f2url(pi);$('#f2l').textContent=pi>=0?'Drawings · '+P[pi].name:'Drawing folio';
+  a.title=pi>=0?`Open the detailed drawings for ${P[pi].name} (Folio II)`:'Open Folio II — the detailed working drawings';
+  $('#back').hidden=!hist.length;
+}
+function ticks(){$('#ticks').innerHTML=P.map(p=>`<span style="left:${(p.a/LAST*100)}%"></span>`).join('')}
+ticks();
+const tip=$('#tip');
+function showTip(v){const k=v-1;const r=rng.getBoundingClientRect(),x=(k/LAST)*(r.width-14)+7;
+  tip.style.left=x+'px';tip.style.display='block';
+  tip.innerHTML=`<div class="ti" style="${thumb(k)}"></div><div>${esc(labelFor(k))}</div><small>${k===0||k===LAST?pagesOf(k):'Pages '+pagesOf(k)}</small>`;
+  const tr=tip.getBoundingClientRect();if(tr.left<4)tip.style.left=(x+4-tr.left)+'px';if(tr.right>innerWidth-4)tip.style.left=(x-(tr.right-innerWidth+4))+'px'}
+rng.addEventListener('input',()=>showTip(+rng.value));
+rng.addEventListener('change',()=>{tip.style.display='none';jump(+rng.value-1)});
+rng.addEventListener('pointerleave',()=>{if(document.activeElement!==rng)tip.style.display='none'});
+rng.addEventListener('blur',()=>tip.style.display='none');
+$('#bPrev').onclick=prev;$('#bNext').onclick=next;$('#aL').onclick=prev;$('#aR').onclick=next;
+$('#pgbtn').onclick=()=>openIx();$('#bIdx').onclick=()=>openIx();$('#back').onclick=back;
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();closeIx();jump(+g.dataset.go)}});
+
+/* ---- zoom & pan (the whole book) ---- */
+const MAX=5;let z={s:1,x:0,y:0};
+function clampZ(){const W=bw*z.s,H=bh*z.s,sw=stage.clientWidth,sh=stage.clientHeight;
+  z.x=W<=sw?(sw-W)/2-bx*z.s:Math.min(-bx*z.s,Math.max(sw-W-bx*z.s,z.x));
+  z.y=H<=sh?(sh-H)/2-by*z.s:Math.min(-by*z.s,Math.max(sh-H-by*z.s,z.y));
+  if(z.s===1){z.x=0;z.y=0}}
+let wc;
+function apply(anim){
+  zoomEl.classList.toggle('zt',!!anim);zoomEl.style.transform=z.s===1?'':`translate3d(${z.x}px,${z.y}px,0) scale(${z.s})`;
+  clearTimeout(wc);wc=setTimeout(hiCheck,anim?300:180);
+  const zm=z.s>1.001;stage.classList.toggle('zoomed',zm);pf.getSettings().showPageCorners=!zm;
+  $('#zl').textContent=zm?Math.round(z.s*100)+'%':'Fit';$('#bZo').disabled=!zm;$('#bZi').disabled=z.s>=MAX-.001}
+function zoomAt(px,py,s,anim){s=Math.max(1,Math.min(MAX,s));const u=(px-z.x)/z.s,v=(py-z.y)/z.s;z.s=s;z.x=px-s*u;z.y=py-s*v;clampZ();apply(anim)}
+function resetZ(anim){z={s:1,x:0,y:0};apply(anim)}
+function hiCheck(){const dpr=Math.min(devicePixelRatio||1,2);if(PW*z.s*dpr<=1200*1.1)return;
+  const i=pf.getCurrentPageIndex(),vis=landscape()?(i===0||i===NP-1?[i]:[i%2?i:i-1,i%2?i+1:i]):[i];
+  vis.forEach(j=>{const el=pages[j];if(!el||el.querySelector('.hi'))return;
+    const im=new Image();im.className='hi';im.alt='';im.draggable=false;im.src=src(j,'x');
+    const sp=document.createElement('div');sp.className='spin';el.appendChild(sp);
+    (im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(()=>{sp.remove();el.insertBefore(im,el.querySelector('.md').nextSibling);requestAnimationFrame(()=>im.classList.add('on'))})})}
+const ctr=()=>[stage.clientWidth/2,stage.clientHeight/2];
+$('#bZi').onclick=()=>zoomAt(...ctr(),z.s*1.5,1);
+$('#bZo').onclick=()=>{const s=z.s/1.5;s<1.05?resetZ(1):zoomAt(...ctr(),s,1)};
+$('#zl').onclick=()=>resetZ(1);
+/* while zoomed, the book itself does not take clicks or drags — they pan instead */
+['mousedown','touchstart'].forEach(t=>zoomEl.addEventListener(t,e=>{
+  if(z.s>1.001||(e.touches&&e.touches.length>1)){e.stopPropagation();const u=pf.getUI();if(u)u.touchPoint=null}},{capture:true,passive:true}));
+
+/* pointer gestures: pan when zoomed, pinch any time, double-tap to leave zoom */
+const pts=new Map();let g=null,lastTap=0;
+const loc=e=>{const r=stage.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+stage.addEventListener('pointerdown',e=>{
+  if(e.target.closest('button,a,input'))return;
+  pts.set(e.pointerId,loc(e));
+  if(pts.size===1){const [x,y]=loc(e);g={m:'one',x0:x,y0:y,zx:z.x,zy:z.y,t:performance.now(),moved:0}}
+  else if(pts.size===2){const [a,b]=[...pts.values()];g={m:'pinch',d0:Math.hypot(a[0]-b[0],a[1]-b[1])||1,c0:[(a[0]+b[0])/2,(a[1]+b[1])/2],s0:z.s,zx:z.x,zy:z.y};
+    const u=pf.getUI();if(u)u.touchPoint=null}
+});
+stage.addEventListener('pointermove',e=>{
+  if(!pts.has(e.pointerId)||!g)return;pts.set(e.pointerId,loc(e));
+  if(g.m==='pinch'&&pts.size>=2){const [a,b]=[...pts.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]),c=[(a[0]+b[0])/2,(a[1]+b[1])/2];
+    const s=Math.max(1,Math.min(MAX,g.s0*d/g.d0)),u=(g.c0[0]-g.zx)/g.s0,v=(g.c0[1]-g.zy)/g.s0;
+    z.s=s;z.x=c[0]-s*u;z.y=c[1]-s*v;clampZ();apply();return}
+  if(g.m==='one'&&z.s>1.001){const [x,y]=loc(e),dx=x-g.x0,dy=y-g.y0;g.moved=Math.max(g.moved,Math.hypot(dx,dy));
+    stage.classList.add('dragging');z.x=g.zx+dx;z.y=g.zy+dy;clampZ();apply()}
+});
+function up(e){
+  if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);stage.classList.remove('dragging');
+  if(!g)return;
+  if(g.m==='pinch'){if(pts.size===0){g=null;if(z.s<1.04)resetZ(1)}else{const q=[...pts.values()][0];g={m:'one',x0:q[0],y0:q[1],zx:z.x,zy:z.y,t:0,moved:99}}return}
+  if(z.s>1.001&&g.moved<8&&performance.now()-g.t<300){const now=performance.now();if(now-lastTap<320){lastTap=0;resetZ(1)}else lastTap=now}
+  g=null}
+stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
+stage.addEventListener('dblclick',e=>{if(z.s>1.001)resetZ(1)});
+let wAcc=0,wLock=0;
+stage.addEventListener('wheel',e=>{e.preventDefault();const [x,y]=loc(e);
+  if(e.ctrlKey||e.metaKey){zoomAt(x,y,z.s*Math.exp(-e.deltaY*.01));return}
+  const notch=e.deltaMode===1||(Math.abs(e.deltaY)>=50&&e.deltaX===0&&Number.isInteger(e.deltaY));
+  if(notch){const s=e.deltaY<0?z.s*1.25:z.s/1.25;s<1.03?resetZ(1):zoomAt(x,y,s,1);return}
+  if(z.s>1.001){z.x-=e.deltaX;z.y-=e.deltaY;clampZ();apply();return}
+  const now=performance.now();if(now<wLock)return;wAcc+=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:0;
+  if(Math.abs(wAcc)>90){wAcc>0?next():prev();wAcc=0;wLock=now+DUR}
+},{passive:false});
+addEventListener('gesturestart',e=>e.preventDefault());
+
+/* keyboard */
+addEventListener('keydown',e=>{
+  if(e.target.matches('input')&&e.key!=='Escape')return;
+  const k=e.key;
+  if(k==='Escape'){if($('#ix').classList.contains('on'))closeIx();else resetZ(1);return}
+  if($('#ix').classList.contains('on'))return;
+  if(z.s>1.001&&k.startsWith('Arrow')){const d=80;z.x+=k==='ArrowLeft'?d:k==='ArrowRight'?-d:0;z.y+=k==='ArrowUp'?d:k==='ArrowDown'?-d:0;clampZ();apply(1);e.preventDefault();return}
+  if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();next()}
+  else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();prev()}
+  else if(k==='Backspace'){e.preventDefault();back()}
+  else if(k==='Home')jump(0);else if(k==='End')jump(LAST);
+  else if(k==='+'||k==='=')zoomAt(...ctr(),z.s*1.5,1);
+  else if(k==='-'||k==='_'){const s=z.s/1.5;s<1.05?resetZ(1):zoomAt(...ctr(),s,1)}
+  else if(k==='0')resetZ(1);else if(k==='c'||k==='C')openIx();else if(k==='f'||k==='F')fs();
+});
+
+/* bars float over the book and tuck away when idle */
+let idleT,overBar=false;
+function wake(){document.body.classList.remove('hide');clearTimeout(idleT);idleT=setTimeout(()=>{if(!overBar&&!$('#ix').classList.contains('on')&&document.activeElement!==rng)document.body.classList.add('hide')},2800)}
+addEventListener('pointermove',wake,{passive:true});addEventListener('pointerdown',wake,{passive:true});addEventListener('keydown',wake);
+['#top','#bot'].forEach(s=>{$(s).addEventListener('pointerenter',()=>{overBar=true;wake()});$(s).addEventListener('pointerleave',()=>{overBar=false;wake()})});
+
+/* full screen (+ landscape lock where the browser allows it) */
+const fsOK=!!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
+if(!fsOK)$('#bFs').hidden=true;
+async function fs(land){try{const d=document.documentElement;
+  if(document.fullscreenElement||document.webkitFullscreenElement){await (document.exitFullscreen||document.webkitExitFullscreen).call(document);return}
+  await (d.requestFullscreen||d.webkitRequestFullscreen).call(d);if(land&&screen.orientation&&screen.orientation.lock)await screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}
+$('#bFs').onclick=()=>fs(matchMedia('(pointer:coarse)').matches);
+
+/* rotate prompt */
+try{if(sessionStorage.getItem('portraitOk'))document.body.classList.add('portrait-ok')}catch(e){}
+if(fsOK&&screen.orientation&&screen.orientation.lock)$('#rotFs').hidden=false;
+$('#rotOk').onclick=()=>{document.body.classList.add('portrait-ok');try{sessionStorage.setItem('portraitOk',1)}catch(e){}setTimeout(relayout,30)};
+$('#rotFs').onclick=()=>fs(true);
+
+/* contents panel */
+let ixBuilt=false;
+const th=(k,label)=>`<button class="th" data-go="${k}" data-k="${k}"><div class="ti" style="${thumb(k)}"></div><span>${esc(label)}</span><small>${k===0||k===LAST?pagesOf(k):'pp. '+pagesOf(k)}</small></button>`;
+function buildIx(){ixBuilt=true;
+  $('#ixnav').innerHTML=`<button data-j="o">Opening</button>`+P.map((p,i)=>`<button data-j="${i}">${p.n} ${esc(p.name)}</button>`).join('')+`<button data-go="${LAST}">Back cover</button>`;
+  $('#ixb').innerHTML=`<section class="ixproj" id="ixpo"><h4>Opening<small>Cover · about · contents</small></h4><div class="ixg">${OPEN.map(o=>th(o.k,o.t)).join('')}</div></section>`+
+   P.map((p,pi)=>{const ks=[];for(let k=p.a;k<=p.b;k++)ks.push(k);
+    return `<section class="ixproj" id="ixp${pi}"><h4><em>${p.n}</em>${esc(p.name)}<small>${esc(p.type)} · pp. ${two(2*p.a)}–${two(2*p.b+1)}</small><a href="${esc(f2url(pi))}" target="_blank" rel="noopener">Drawings ↗</a></h4>
+    <div class="ixg">${ks.map((k,j)=>th(k,j===0?'Project opener':'Spread '+(j+1))).join('')}</div></section>`}).join('')+
+   `<section class="ixproj"><h4>Closing</h4><div class="ixg">${th(LAST,'Back cover')}</div></section>`;
+  $('#ixnav').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(b){$('#ixp'+b.dataset.j).scrollIntoView({behavior:'smooth',block:'start'})}})}
+function openIx(){if(!ixBuilt)buildIx();const ix=$('#ix');ix.classList.add('on');ix.setAttribute('aria-hidden','false');wake();
+  document.querySelectorAll('.th.cur').forEach(t=>t.classList.remove('cur'));const t=document.querySelector(`.th[data-k="${spreadOf(pf.getCurrentPageIndex())}"]`);
+  if(t){t.classList.add('cur');t.scrollIntoView({block:'center'})}
+  setTimeout(()=>$('#ixX').focus(),50)}
+function closeIx(){const ix=$('#ix');if(!ix.classList.contains('on'))return;ix.classList.remove('on');ix.setAttribute('aria-hidden','true')}
+$('#ixX').onclick=closeIx;$('#ix').addEventListener('click',e=>{if(e.target.id==='ix')closeIx()});
+
+/* hint */
+function hint(t){const h=$('#hint');h.textContent=t;h.classList.add('on');setTimeout(()=>h.classList.remove('on'),3800)}
+
+/* back-cover link */
+{const a=$('#f2note'),u=window.FOLIO2_URL||'';a.href=u;let host='';try{host=new URL(u).hostname.replace(/^www\./,'')}catch(_){}
+ a.querySelector('.u').textContent=/claude\.ai$/.test(host)?'':host;a.setAttribute('aria-label','Open the working drawing folio')}
+/* start */
+geom();place(spreadOf(hashStart),false);around(hashStart);ui();wake();
+addEventListener('hashchange',()=>{const h=decodeURIComponent(location.hash.slice(1));const m=h.match(/^page-(\d+)$/);const p=P.find(p=>p.slug===h);
+  const k=m?Math.floor(Math.max(1,Math.min(PAGES,+m[1]))/2):p?p.a:null;if(k!=null&&k!==spreadOf(pf.getCurrentPageIndex()))jump(k)});
+setTimeout(()=>hint(matchMedia('(pointer:coarse)').matches?'Tap or swipe a page to turn it · pinch to zoom':'Click a page or drag its corner to turn · ← → keys · scroll to zoom'),900);
+}
+</script>
+</body>
+</html>
