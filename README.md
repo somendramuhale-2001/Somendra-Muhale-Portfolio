@@ -2,7 +2,7 @@
 
 Page-turning book of the 2024–2026 portfolio. Static site: no build step.
 
-- `index.html` — the viewer (settings at the top: `FOLIO2_URL` = the working-drawing folio, now https://soumendra-working-folio.vercel.app/)
+- `index.html` — the viewer (settings at the top: `FOLIO2_URL` = the working-drawing folio, now https://somendra-working-folio.vercel.app/)
 - `p/` — page images (`-m` normal, `-x` sharper zoom), `p/thumbs.webp` contents thumbnails
 - `js/page-flip.browser.js` — StPageFlip 2.0.7 (MIT, licence beside it)
 - `vercel.json` — caching for the images
